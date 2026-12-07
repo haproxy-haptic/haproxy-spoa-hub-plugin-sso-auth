@@ -100,15 +100,15 @@ pub fn handle_oidc_request(
     };
 
     // Check circuit breaker.
-    if let Some(cached) = cache.get(&provider.name) {
-        if cached.is_circuit_open(5, 30) {
-            log::warn!(
-                "OIDC circuit open for provider {} ({} consecutive failures)",
-                provider.name,
-                cached.consecutive_failures
-            );
-            return apply_failure_policy(config, &provider.name, "circuit breaker open");
-        }
+    if let Some(cached) = cache.get(&provider.name)
+        && cached.is_circuit_open(5, 30)
+    {
+        log::warn!(
+            "OIDC circuit open for provider {} ({} consecutive failures)",
+            provider.name,
+            cached.consecutive_failures
+        );
+        return apply_failure_policy(config, &provider.name, "circuit breaker open");
     }
 
     let http_client = oidc_http_client(provider, config);
@@ -543,10 +543,10 @@ fn extract_claims_from_verified(
     if let Some(email) = claims.email() {
         extracted.insert("email".into(), email.to_string());
     }
-    if let Some(name) = claims.name() {
-        if let Some(localized) = name.get(None) {
-            extracted.insert("name".into(), localized.to_string());
-        }
+    if let Some(name) = claims.name()
+        && let Some(localized) = name.get(None)
+    {
+        extracted.insert("name".into(), localized.to_string());
     }
 
     if let Some(payload) = jwt_payload(jwt) {

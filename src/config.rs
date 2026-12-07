@@ -208,10 +208,8 @@ fn parse_providers(
         let mut provider = ProviderConfig::from_value(name, &to_json(entry.1))?;
         // One provider's missing file must not stop the plugin for every
         // other provider; its requests retry the read and fail closed.
-        if read_files {
-            if let Err(e) = provider.load_secret_files() {
-                log::error!("sso_auth: {e}");
-            }
+        if read_files && let Err(e) = provider.load_secret_files() {
+            log::error!("sso_auth: {e}");
         }
         providers.insert(name.to_owned(), provider);
     }

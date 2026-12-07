@@ -373,17 +373,17 @@ fn handle_saml_logout(provider: &ProviderConfig, session: &SsoSession) -> AuthAc
                 use std::io::Write;
 
                 let mut encoder = DeflateEncoder::new(Vec::new(), Compression::default());
-                if encoder.write_all(xml.as_bytes()).is_ok() {
-                    if let Ok(compressed) = encoder.finish() {
-                        let encoded = STANDARD.encode(&compressed);
-                        let sep = if logout_url.contains('?') { '&' } else { '?' };
-                        let url = format!(
-                            "{logout_url}{sep}SAMLRequest={encoded}",
-                            encoded = urlencoding::encode(&encoded),
-                        );
-                        log::info!("SAML logout for provider {}", provider.name);
-                        return AuthAction::Logout { redirect_url: url };
-                    }
+                if encoder.write_all(xml.as_bytes()).is_ok()
+                    && let Ok(compressed) = encoder.finish()
+                {
+                    let encoded = STANDARD.encode(&compressed);
+                    let sep = if logout_url.contains('?') { '&' } else { '?' };
+                    let url = format!(
+                        "{logout_url}{sep}SAMLRequest={encoded}",
+                        encoded = urlencoding::encode(&encoded),
+                    );
+                    log::info!("SAML logout for provider {}", provider.name);
+                    return AuthAction::Logout { redirect_url: url };
                 }
                 // Fallback if encoding fails.
                 AuthAction::Logout {

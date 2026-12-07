@@ -2,7 +2,7 @@
 name = "haproxy-spoa-hub-plugin-sso-auth"
 version = "0.4.2"
 edition = "2024"
-rust-version = "1.86"
+rust-version = "1.88"
 license = "Apache-2.0"
 description = "HAProxy SPOA hub plugin for SSO authentication via OIDC and SAML"
 
