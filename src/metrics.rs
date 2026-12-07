@@ -39,11 +39,11 @@ impl AuthMetrics {
         F: FnOnce(&ProviderCounters),
     {
         // Fast path: read lock.
-        if let Ok(map) = self.providers.read() {
-            if let Some(counters) = map.get(provider) {
-                f(counters);
-                return;
-            }
+        if let Ok(map) = self.providers.read()
+            && let Some(counters) = map.get(provider)
+        {
+            f(counters);
+            return;
         }
         // Slow path: write lock to insert.
         if let Ok(mut map) = self.providers.write() {

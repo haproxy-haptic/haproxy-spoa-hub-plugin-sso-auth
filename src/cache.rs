@@ -93,10 +93,10 @@ impl ProviderCache {
     where
         F: FnOnce(&mut CachedProvider),
     {
-        if let Ok(mut cache) = self.inner.write() {
-            if let Some(entry) = cache.get_mut(name) {
-                f(entry);
-            }
+        if let Ok(mut cache) = self.inner.write()
+            && let Some(entry) = cache.get_mut(name)
+        {
+            f(entry);
         }
     }
 }

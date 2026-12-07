@@ -168,10 +168,10 @@ impl SsoSession {
         }
 
         // Fall back to secondary secret for rotation support.
-        if let Some(fallback) = config.fallback_secret(provider) {
-            if let Ok(session) = try_decrypt(ciphertext, &nonce, fallback) {
-                return Ok(session);
-            }
+        if let Some(fallback) = config.fallback_secret(provider)
+            && let Ok(session) = try_decrypt(ciphertext, &nonce, fallback)
+        {
+            return Ok(session);
         }
 
         Err("decryption failed with all available secrets".into())
