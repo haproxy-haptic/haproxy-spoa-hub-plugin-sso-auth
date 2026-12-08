@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-08
+
+### Changed
+
+- Release builds use Rust 1.100.
+- Update the signature and key crates (ed25519-dalek 3, elliptic-curve 0.14); the minimum supported Rust version is 1.88.
+
+### Security
+
+- Update serde_json to 1.0.157 for RUSTSEC-2026-0649.
+
 ## [0.4.2] - 2026-11-27
 
 ### Changed
