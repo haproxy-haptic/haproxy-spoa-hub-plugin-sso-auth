@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-17
+
+### Security
+
+- Update openssl to 0.10.80 and block-buffer to 0.12.1. Disable the unused postcard heapless feature.
+
 ## [0.4.3] - 2026-12-08
 
 ### Changed
