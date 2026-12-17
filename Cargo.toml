@@ -1,6 +1,6 @@
 [package]
 name = "haproxy-spoa-hub-plugin-sso-auth"
-version = "0.4.3"
+version = "0.4.4"
 edition = "2024"
 rust-version = "1.88"
 license = "Apache-2.0"
@@ -18,7 +18,7 @@ openidconnect = { version = "4.0", default-features = false, features = ["ureq",
 samael = { git = "https://github.com/njaremko/samael.git", features = ["xmlsec"] }
 aes-gcm = "0.11"
 hkdf = "0.13"
-postcard = { version = "1", features = ["alloc"] }
+postcard = { version = "1", default-features = false, features = ["alloc"] }
 serde = { version = "1", features = ["derive"] }
 lru = "0.19"
 log = "0.4"
